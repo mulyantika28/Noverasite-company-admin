@@ -147,6 +147,26 @@
   <h3>Daftar Klien</h3>
   <div id="daftarKlien"></div>
   </div> 
+  <div id="halamanProyek" class="section" style="display:none;">
+  <h2>Manajemen Proyek</h2>
+
+  <input id="namaProyek" type="text" placeholder="Nama proyek">
+
+  <input id="klienProyek" type="text" placeholder="Nama klien">
+
+  <textarea id="deskripsiProyek" placeholder="Deskripsi proyek"></textarea>
+
+  <select id="statusProyek">
+    <option value="Belum Dimulai">Belum Dimulai</option>
+    <option value="Sedang Berjalan">Sedang Berjalan</option>
+    <option value="Selesai">Selesai</option>
+  </select>
+
+  <button onclick="tambahProyek()">Tambah Proyek</button>
+
+  <h3>Daftar Proyek</h3>
+  <div id="daftarProyek"></div>
+  </div> 
 </main>
 <script src="./Script.js?v=2"></script>
 </body>
