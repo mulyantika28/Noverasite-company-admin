@@ -1,6 +1,32 @@
 function bukaMenu(namaMenu) {
   document.getElementById("halamanTim").style.display = "none";
   document.getElementById("halamanKlien").style.display = "none";
+  document.getElementById("halamanProyek").style.display = "none";
+
+  if (namaMenu === "Data Tim") {
+    document.getElementById("halamanTim").style.display = "block";
+    document.getElementById("halamanTim").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  } else if (namaMenu === "Data Klien") {
+    document.getElementById("halamanKlien").style.display = "block";
+    document.getElementById("halamanKlien").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  } else if (namaMenu === "Proyek") {
+    document.getElementById("halamanProyek").style.display = "block";
+    document.getElementById("halamanProyek").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  } else {
+    alert("Menu " + namaMenu + " sedang dikembangkan.");
+  }
+} 
+  document.getElementById("halamanTim").style.display = "none";
+  document.getElementById("halamanKlien").style.display = "none";
 
   if (namaMenu === "Data Tim") {
     document.getElementById("halamanTim").style.display = "block";
@@ -88,6 +114,43 @@ function tambahKlien() {
   document.getElementById("layananKlien").value = "";
 }
 
+function tambahProyek() {
+  const nama = document.getElementById("namaProyek").value.trim();
+  const klien = document.getElementById("klienProyek").value.trim();
+  const deskripsi = document.getElementById("deskripsiProyek").value.trim();
+  const status = document.getElementById("statusProyek").value;
+
+  if (!nama || !klien || !deskripsi) {
+    alert("Lengkapi semua data proyek!");
+    return;
+  }
+
+  const daftar = document.getElementById("daftarProyek");
+  const proyek = document.createElement("div");
+  proyek.className = "card";
+
+  const info = document.createElement("p");
+  info.textContent =
+    "Proyek: " + nama +
+    " | Klien: " + klien +
+    " | Deskripsi: " + deskripsi +
+    " | Status: " + status;
+
+  const hapus = document.createElement("button");
+  hapus.textContent = "Hapus";
+  hapus.onclick = function() {
+    proyek.remove();
+  };
+
+  proyek.appendChild(info);
+  proyek.appendChild(hapus);
+  daftar.appendChild(proyek);
+
+  document.getElementById("namaProyek").value = "";
+  document.getElementById("klienProyek").value = "";
+  document.getElementById("deskripsiProyek").value = "";
+  document.getElementById("statusProyek").value = "Belum Dimulai";
+}
   
 
 
