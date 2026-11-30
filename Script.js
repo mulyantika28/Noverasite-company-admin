@@ -9,6 +9,9 @@ function bukaMenu(namaMenu) {
     });
 
   } else if (namaMenu === "Data Klien") {
+    alert("Tombol Data Klien berhasil terbaca");
+
+  
     document.getElementById("halamanKlien").style.display = "block";
     document.getElementById("halamanKlien").scrollIntoView({
       behavior: "smooth"
