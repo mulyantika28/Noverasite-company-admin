@@ -1,54 +1,28 @@
 function bukaMenu(namaMenu) {
-  document.getElementById("halamanTim").style.display = "none";
-  document.getElementById("halamanKlien").style.display = "none";
-  Const halamannProyek = document.getElementById("halamanProyek");
-If (halamanProyek) {
-  halamanProyek.style.display = "none";
+  const halamanTim = document.getElementById("halamanTim");
+  const halamanKlien = document.getElementById("halamanKlien");
+  const halamanProyek = document.getElemenById("halamanProyek");
 
-  if (namaMenu === "Data Tim") {
-    document.getElementById("halamanTim").style.display = "block";
-    document.getElementById("halamanTim").scrollIntoView({
-      behavior: "smooth"
-    });
+  if (halamanTim) halamanTim.style.display ="none";
+  if (halamanKlien) halamanKlien.style.display ="none";
+  if (halamanProyek) halamanProyek.style.display ="none";
 
-  } else if (namaMenu === "Data Klien") {
-    document.getElementById("halamanKlien").style.display = "block";
-    document.getElementById("halamanKlien").scrollIntoView({
-      behavior: "smooth"
-    });
+  let halamannnDipilih = null;
 
-  } else if (namaMenu === "Proyek") {
-    document.getElementById("halamanProyek").style.display = "block";
-    document.getElementById("halamanProyek").scrollIntoView({
-      behavior: "smooth"
-    });
+  if (namaMenu === "Data Tim") { halamannnDipilih = halamanTim;
+      } else if (namaMenu === "Data Klient") { halamannnDipilih = halaman Klien;
+                                             } else if (namaMenu === "Proyek") { halamanDipilih = halaman proyek;
+                                                                               }
 
-  } else {
-    alert("Menu " + namaMenu + " sedang dikembangkan.");
-  }
-} 
-  document.getElementById("halamanTim").style.display = "none";
-  document.getElementById("halamanKlien").style.display = "none";
+  if (!halamanDipilih) { alert("Halaman "+ namaMenu + " belum tersedia.");
+                        return;
+                       }
 
-  if (namaMenu === "Data Tim") {
-    document.getElementById("halamanTim").style.display = "block";
-    document.getElementById("halamanTim").scrollIntoView({
-      behavior: "smooth"
-    });
-
-  } else if (namaMenu === "Data Klien") {
-    alert("Tombol Data Klien berhasil terbaca");
-
-  
-    document.getElementById("halamanKlien").style.display = "block";
-    document.getElementById("halamanKlien").scrollIntoView({
-      behavior: "smooth"
-    });
-
-  } else {
-    alert("Menu " + namaMenu + " sedang dikembangkan.");
-  }
+  halamanDipilih.style.display = "block"; 
+  halamanDipilih.scrollIntoView({ bahavior: "smooth"
+                                });
 }
+                                                                       
 
 function tambahTim() {
   const nama = document.getElementById("namaTim").value.trim();
