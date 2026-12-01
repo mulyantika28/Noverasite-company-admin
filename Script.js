@@ -1,28 +1,32 @@
 function bukaMenu(namaMenu) {
   const halamanTim = document.getElementById("halamanTim");
   const halamanKlien = document.getElementById("halamanKlien");
-  const halamanProyek = document.getElemenById("halamanProyek");
+  const halamanProyek = document.getElementById("halamanProyek");
 
-  if (halamanTim) halamanTim.style.display ="none";
-  if (halamanKlien) halamanKlien.style.display ="none";
-  if (halamanProyek) halamanProyek.style.display ="none";
+  if (halamanTim) halamanTim.style.display = "none";
+  if (halamanKlien) halamanKlien.style.display = "none";
+  if (halamanProyek) halamanProyek.style.display = "none";
 
-  let halamannnDipilih = null;
+  let halamanDipilih = null;
 
-  if (namaMenu === "Data Tim") { halamannnDipilih = halamanTim;
-      } else if (namaMenu === "Data Klient") { halamannnDipilih = halaman Klien;
-                                             } else if (namaMenu === "Proyek") { halamanDipilih = halaman proyek;
-                                                                               }
+  if (namaMenu === "Data Tim") {
+    halamanDipilih = halamanTim;
+  } else if (namaMenu === "Data Klien") {
+    halamanDipilih = halamanKlien;
+  } else if (namaMenu === "Proyek") {
+    halamanDipilih = halamanProyek;
+  }
 
-  if (!halamanDipilih) { alert("Halaman "+ namaMenu + " belum tersedia.");
-                        return;
-                       }
+  if (!halamanDipilih) {
+    alert("Halaman " + namaMenu + " belum tersedia.");
+    return;
+  }
 
-  halamanDipilih.style.display = "block"; 
-  halamanDipilih.scrollIntoView({ bahavior: "smooth"
-                                });
+  halamanDipilih.style.display = "block";
+  halamanDipilih.scrollIntoView({
+    behavior: "smooth"
+  });
 }
-                                                                       
 
 function tambahTim() {
   const nama = document.getElementById("namaTim").value.trim();
