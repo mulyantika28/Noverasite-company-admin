@@ -1,29 +1,33 @@
 function bukaMenu(namaMenu) {
-  const halamanTim = document.getElementById("halamanTim");
-  const halamanKlien = document.getElementById("halamanKlien");
-  const halamanProyek = document.getElementById("halamanProyek");
+  const daftarHalaman = {
+    "Data Tim": "halamanTim",
+    "Data Klien": "halamanKlien",
+    "Proyek": "halamanProyek"
+  };
 
-  if (halamanTim) halamanTim.style.display = "none";
-  if (halamanKlien) halamanKlien.style.display = "none";
-  if (halamanProyek) halamanProyek.style.display = "none";
+  const semuaHalaman = [
+    "halamanTim",
+    "halamanKlien",
+    "halamanProyek"
+  ];
 
-  let halamanDipilih = null;
+  semuaHalaman.forEach(function(id) {
+    const halaman = document.getElementById(id);
+    if (halaman) {
+      halaman.style.display = "none";
+    }
+  });
 
-  if (namaMenu === "Data Tim") {
-    halamanDipilih = halamanTim;
-  } else if (namaMenu === "Data Klien") {
-    halamanDipilih = halamanKlien;
-  } else if (namaMenu === "Proyek") {
-    halamanDipilih = halamanProyek;
-  }
+  const idTujuan = daftarHalaman[namaMenu];
+  const halamanTujuan = document.getElementById(idTujuan);
 
-  if (!halamanDipilih) {
+  if (!halamanTujuan) {
     alert("Halaman " + namaMenu + " belum tersedia.");
     return;
   }
 
-  halamanDipilih.style.display = "block";
-  halamanDipilih.scrollIntoView({
+  halamanTujuan.style.display = "block";
+  halamanTujuan.scrollIntoView({
     behavior: "smooth"
   });
 }
