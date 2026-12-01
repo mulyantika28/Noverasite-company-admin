@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -311,7 +311,37 @@
             <p>Tekan Perbarui Laporan untuk melihat ringkasan.</p>
           </div>
         </div>
-        
+<!-- HALAMAN KATALOG PRODUK -->
+<div id="halamanKatalog" class="section" style="display:none;">
+  <h2>Katalog Produk Noverasite</h2>
+  <p>Kelola produk dan layanan yang ditawarkan Noverasite.</p>
+
+  <input id="namaProduk" type="text" placeholder="Nama produk atau layanan">
+
+  <select id="kategoriProduk">
+    <option value="">Pilih kategori</option>
+    <option value="Produk Digital">Produk Digital</option>
+    <option value="Jasa Administrasi">Jasa Administrasi</option>
+    <option value="Template">Template</option>
+    <option value="Layanan Lainnya">Layanan Lainnya</option>
+  </select>
+
+  <textarea id="deskripsiProduk" placeholder="Deskripsi produk atau layanan"></textarea>
+
+  <input id="hargaProduk" type="number" placeholder="Harga jual (Rp)">
+
+  <input id="gambarProduk" type="url" placeholder="URL gambar produk (opsional)">
+
+  <select id="statusProduk">
+    <option value="Aktif">Aktif</option>
+    <option value="Tidak Aktif">Tidak Aktif</option>
+  </select>
+
+  <button onclick="tambahProduk()">Tambah Produk</button>
+
+  <h3>Daftar Katalog</h3>
+  <div id="daftarProduk"></div>
+</div>
 </main>
 <script src="./Script.js?v=2"></script>
 </body>
