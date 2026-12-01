@@ -1,7 +1,9 @@
 function bukaMenu(namaMenu) {
   document.getElementById("halamanTim").style.display = "none";
   document.getElementById("halamanKlien").style.display = "none";
-  document.getElementById("halamanProyek").style.display = "none";
+  Const halamannProyek = document.getElementById("halamanProyek");
+If (halamanProyek) {
+  halamanProyek.style.display = "none";
 
   if (namaMenu === "Data Tim") {
     document.getElementById("halamanTim").style.display = "block";
