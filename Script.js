@@ -7,7 +7,7 @@ function bukaMenu(namaMenu) {
     "Tugas": "halamanTugas",
     "Keuangan": "halamanKeuangan",
     "Laporan": "halamanLaporan"
-    "katalog Program": "halamanKatalog"
+    "katalog Produk": "halamanKatalog"
   };
 
   const semuaHalaman = [
