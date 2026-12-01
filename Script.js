@@ -1,14 +1,21 @@
+
 function bukaMenu(namaMenu) {
   const daftarHalaman = {
     "Data Tim": "halamanTim",
     "Data Klien": "halamanKlien",
-    "Proyek": "halamanProyek"
+    "Proyek": "halamanProyek",
+    "Tugas": "halamanTugas",
+    "Keuangan": "halamanKeuangan",
+    "Laporan": "halamanLaporan"
   };
 
   const semuaHalaman = [
     "halamanTim",
     "halamanKlien",
-    "halamanProyek"
+    "halamanProyek",
+    "halamanTugas",
+    "halamanKeuangan",
+    "halamanLaporan"
   ];
 
   semuaHalaman.forEach(function(id) {
@@ -27,11 +34,8 @@ function bukaMenu(namaMenu) {
   }
 
   halamanTujuan.style.display = "block";
-  halamanTujuan.scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
+  halamanTujuan.scrollIntoView({ behavior: "smooth" });
+} 
 function tambahTim() {
   const nama = document.getElementById("namaTim").value.trim();
   const jabatan = document.getElementById("jabatanTim").value.trim();
