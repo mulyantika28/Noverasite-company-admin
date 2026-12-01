@@ -135,7 +135,160 @@ function tambahProyek() {
   document.getElementById("deskripsiProyek").value = "";
   document.getElementById("statusProyek").value = "Belum Dimulai";
 }
-  
+  // ===============================
+// MANAJEMEN TUGAS
+// ===============================
+function tambahTugas() {
+  const nama = document.getElementById("namaTugas").value.trim();
+  const pj = document.getElementById("penanggungJawab").value.trim();
+  const tenggat = document.getElementById("tenggatTugas").value;
+  const status = document.getElementById("statusTugas").value;
+
+  if (!nama || !pj || !tenggat) {
+    alert("Lengkapi semua data tugas!");
+    return;
+  }
+
+  const daftar = document.getElementById("daftarTugas");
+  const kartu = document.createElement("div");
+  kartu.className = "card";
+
+  const info = document.createElement("p");
+  info.textContent = nama + " | " + pj + " | " + tenggat + " | " + status;
+
+  const hapus = document.createElement("button");
+  hapus.textContent = "Hapus";
+  hapus.onclick = function() {
+    kartu.remove();
+  };
+
+  kartu.appendChild(info);
+  kartu.appendChild(hapus);
+  daftar.appendChild(kartu);
+
+  document.getElementById("namaTugas").value = "";
+  document.getElementById("penanggungJawab").value = "";
+  document.getElementById("tenggatTugas").value = "";
+}
+
+// ===============================
+// KEUANGAN
+// ===============================
+let transaksiNoverasite = [];
+
+function tambahTransaksi() {
+  const tanggal = document.getElementById("tanggalTransaksi").value;
+  const keterangan = document.getElementById("keteranganTransaksi").value.trim();
+  const jumlah = Number(document.getElementById("jumlahTransaksi").value);
+  const jenis = document.getElementById("jenisTransaksi").value;
+
+  if (!tanggal || !keterangan || !Number.isFinite(jumlah) || jumlah <= 0) {
+    alert("Lengkapi transaksi dengan benar!");
+    return;
+  }
+
+  transaksiNoverasite.push({
+    tanggal: tanggal,
+    keterangan: keterangan,
+    jumlah: jumlah,
+    jenis: jenis
+  });
+
+  tampilkanTransaksi();
+
+  document.getElementById("tanggalTransaksi").value = "";
+  document.getElementById("keteranganTransaksi").value = "";
+  document.getElementById("jumlahTransaksi").value = "";
+}
+
+function tampilkanTransaksi() {
+  const daftar = document.getElementById("daftarTransaksi");
+  daftar.innerHTML = "";
+
+  transaksiNoverasite.forEach(function(item, index) {
+    const kartu = document.createElement("div");
+    kartu.className = "card";
+
+    const info = document.createElement("p");
+    info.textContent = item.tanggal + " | " + item.keterangan +
+      " | " + item.jenis + " | Rp" +
+      item.jumlah.toLocaleString("id-ID");
+
+    const hapus = document.createElement("button");
+    hapus.textContent = "Hapus";
+    hapus.onclick = function() {
+      transaksiNoverasite.splice(index, 1);
+      tampilkanTransaksi();
+    };
+
+    kartu.appendChild(info);
+    kartu.appendChild(hapus);
+    daftar.appendChild(kartu);
+  });
+
+  hitungKeuangan();
+}
+
+function hitungKeuangan() {
+  let pemasukan = 0;
+  let pengeluaran = 0;
+
+  transaksiNoverasite.forEach(function(item) {
+    if (item.jenis === "Pemasukan") {
+      pemasukan += item.jumlah;
+    } else {
+      pengeluaran += item.jumlah;
+    }
+  });
+
+  document.getElementById("totalPemasukan").textContent =
+    pemasukan.toLocaleString("id-ID");
+
+  document.getElementById("totalPengeluaran").textContent =
+    pengeluaran.toLocaleString("id-ID");
+
+  document.getElementById("saldoKeuangan").textContent =
+    (pemasukan - pengeluaran).toLocaleString("id-ID");
+}
+
+// ===============================
+// LAPORAN
+// ===============================
+function buatLaporan() {
+  const jumlahTim = document.getElementById("daftarTim").children.length;
+  const jumlahKlien = document.getElementById("daftarKlien").children.length;
+  const jumlahProyek = document.getElementById("daftarProyek").children.length;
+  const jumlahTugas = document.getElementById("daftarTugas").children.length;
+  const tugasSelesai = Array.from(
+    document.getElementById("daftarTugas").children
+  ).filter(function(kartu) {
+    return kartu.textContent.includes("Selesai");
+  }).length;
+
+  let pemasukan = 0;
+  let pengeluaran = 0;
+
+  transaksiNoverasite.forEach(function(item) {
+    if (item.jenis === "Pemasukan") {
+      pemasukan += item.jumlah;
+    } else {
+      pengeluaran += item.jumlah;
+    }
+  });
+
+  document.getElementById("isiLaporan").innerHTML = `
+    <div class="card">
+      <p>Jumlah Anggota Tim: ${jumlahTim}</p>
+      <p>Jumlah Klien: ${jumlahKlien}</p>
+      <p>Jumlah Proyek: ${jumlahProyek}</p>
+      <p>Jumlah Tugas: ${jumlahTugas}</p>
+      <p>Tugas Selesai: ${tugasSelesai}</p>
+      <p>Total Pemasukan: Rp${pemasukan.toLocaleString("id-ID")}</p>
+      <p>Total Pengeluaran: Rp${pengeluaran.toLocaleString("id-ID")}</p>
+      <p>Saldo: Rp${(pemasukan - pengeluaran).toLocaleString("id-ID")}</p>
+    </div>
+  `;
+}
 
 
 
